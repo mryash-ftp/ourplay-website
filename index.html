@@ -3,11 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Our Play - Fun & Games</title>
+    <title>Our Play - Premium Gaming</title>
     
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
-    <!-- Font Awesome Icons -->
+    <!-- Google Fonts (Gaming Style) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Russo+One&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <style>
@@ -16,13 +18,19 @@
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Poppins', sans-serif;
+            font-family: 'Outfit', sans-serif;
         }
 
         body {
-            background-color: #FFD700; /* Logo ka yellow background */
-            color: #333;
+            background-color: #0d0d12; /* Dark Premium Background */
+            color: #fff;
+            overflow-x: hidden;
         }
+
+        /* Scrollbar styling */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0d0d12; }
+        ::-webkit-scrollbar-thumb { background: #F58220; border-radius: 10px; }
 
         /* ================= NAVBAR ================= */
         .navbar {
@@ -30,277 +38,364 @@
             justify-content: space-between;
             align-items: center;
             padding: 15px 5%;
-            background-color: #fff;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            background: rgba(13, 13, 18, 0.8);
+            backdrop-filter: blur(10px);
             position: sticky;
             top: 0;
             z-index: 1000;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
         }
 
         .logo {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 12px;
         }
 
         .logo img {
-            width: 50px;
-            height: 50px;
+            width: 55px;
+            height: 55px;
             border-radius: 50%;
-            object-fit: cover;
+            border: 2px solid #F58220;
+            box-shadow: 0 0 15px rgba(245, 130, 32, 0.5);
+            transition: transform 0.3s ease;
+        }
+
+        .logo:hover img {
+            transform: rotate(10deg) scale(1.1);
         }
 
         .logo span {
-            font-size: 24px;
-            font-weight: 800;
-            color: #F58220; /* Logo ka orange color */
+            font-family: 'Russo One', sans-serif;
+            font-size: 26px;
+            color: #fff;
+            letter-spacing: 1px;
+            text-shadow: 0 0 10px rgba(255,255,255,0.3);
         }
 
         .nav-links {
             list-style: none;
             display: flex;
-            gap: 25px;
+            gap: 30px;
         }
 
         .nav-links a {
             text-decoration: none;
-            color: #333;
+            color: #ccc;
             font-weight: 600;
+            font-size: 16px;
+            transition: 0.3s;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0%;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: #F58220;
             transition: 0.3s;
         }
 
-        .nav-links a:hover {
-            color: #F58220;
-        }
+        .nav-links a:hover { color: #fff; }
+        .nav-links a:hover::after { width: 100%; }
 
         /* ================= HERO SECTION ================= */
         .hero {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding: 60px 10%;
-            background: linear-gradient(135deg, #FFD700, #FFAA00);
-            min-height: 80vh;
+            padding: 80px 10%;
+            background: radial-gradient(circle at 80% 50%, rgba(245, 130, 32, 0.15) 0%, #0d0d12 60%);
+            min-height: 85vh;
+            position: relative;
         }
 
         .hero-content {
             max-width: 50%;
+            z-index: 2;
         }
 
         .hero-content h1 {
-            font-size: 3rem;
-            font-weight: 800;
-            line-height: 1.2;
-            color: #222;
-        }
-
-        .hero-content h1 span {
-            color: #F58220;
+            font-family: 'Russo One', sans-serif;
+            font-size: 4rem;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            background: linear-gradient(90deg, #fff, #F58220);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
         }
 
         .hero-content p {
             font-size: 1.2rem;
-            margin: 20px 0;
-            color: #444;
+            margin-bottom: 35px;
+            color: #a0a0a0;
+            line-height: 1.6;
         }
 
         .btn-primary {
-            display: inline-block;
-            padding: 15px 30px;
-            background-color: #F58220;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 16px 35px;
+            background: linear-gradient(45deg, #F58220, #FFB347);
             color: #fff;
             text-decoration: none;
-            border-radius: 30px;
-            font-weight: 600;
+            border-radius: 8px;
+            font-weight: 800;
             font-size: 1.1rem;
-            box-shadow: 0 4px 15px rgba(245, 130, 32, 0.4);
+            letter-spacing: 1px;
+            box-shadow: 0 10px 25px rgba(245, 130, 32, 0.4);
             transition: 0.3s;
+            text-transform: uppercase;
         }
 
         .btn-primary:hover {
-            background-color: #d96e15;
-            transform: translateY(-3px);
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(245, 130, 32, 0.6);
+        }
+
+        .hero-image {
+            width: 45%;
+            display: flex;
+            justify-content: center;
+            position: relative;
+        }
+
+        .hero-image::before {
+            content: '';
+            position: absolute;
+            width: 350px;
+            height: 350px;
+            background: #F58220;
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: 0.3;
+            z-index: 0;
         }
 
         .hero-image img {
-            width: 380px;
+            width: 100%;
+            max-width: 400px;
             border-radius: 50%;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
-            animation: float 3s ease-in-out infinite;
+            z-index: 1;
+            animation: float 4s ease-in-out infinite;
+            box-shadow: 0 0 40px rgba(0,0,0,0.5);
         }
 
         @keyframes float {
             0% { transform: translateY(0px); }
-            50% { transform: translateY(-15px); }
+            50% { transform: translateY(-20px); }
             100% { transform: translateY(0px); }
         }
 
-        /* ================= UPCOMING GAMES ================= */
+        /* ================= UPCOMING GAMES (Spotlight) ================= */
         .upcoming-games {
-            padding: 80px 10%;
-            background-color: #fff;
+            padding: 100px 5%;
+            background-color: #13131a;
             text-align: center;
+            position: relative;
         }
 
         .upcoming-games h2 {
-            font-size: 2.5rem;
-            color: #F58220;
+            font-family: 'Russo One', sans-serif;
+            font-size: 2.8rem;
+            color: #fff;
             margin-bottom: 10px;
         }
 
         .upcoming-games > p {
-            color: #666;
-            margin-bottom: 40px;
+            color: #888;
+            margin-bottom: 50px;
+            font-size: 1.1rem;
         }
 
-        .game-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 25px;
+        .game-showcase {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
         }
 
-        .game-card {
-            background: #FFF8E7;
-            padding: 30px 20px;
+        /* The Banner Cards */
+        .game-banner {
+            width: 100%;
+            max-width: 500px;
             border-radius: 20px;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
-            transition: 0.3s;
-            border: 2px solid transparent;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.5);
+            transition: all 0.4s ease;
+            border: 1px solid rgba(255,255,255,0.1);
         }
 
-        .game-card:hover {
-            transform: translateY(-10px);
-            border-color: #F58220;
+        .game-banner img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s ease;
         }
 
-        .game-icon {
-            font-size: 50px;
-            color: #F58220;
-            margin-bottom: 15px;
+        .game-banner:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(245, 130, 32, 0.2);
+            border-color: rgba(245, 130, 32, 0.5);
         }
 
-        .game-card h3 {
-            font-size: 1.5rem;
-            margin-bottom: 10px;
-            color: #222;
+        .game-banner:hover img {
+            transform: scale(1.05);
         }
 
-        .game-card p {
-            font-size: 0.9rem;
-            color: #777;
-            margin-bottom: 20px;
-        }
-
-        .badge {
-            background-color: #FFD700;
-            color: #333;
-            padding: 5px 15px;
-            border-radius: 20px;
-            font-size: 0.8rem;
-            font-weight: 600;
+        /* Overlay gradient for better text visibility if needed */
+        .banner-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 50%;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            pointer-events: none;
         }
 
         /* ================= DOWNLOAD SECTION ================= */
         .download-section {
-            padding: 80px 10%;
+            padding: 100px 5%;
             text-align: center;
-            background: linear-gradient(135deg, #F58220, #FFAA00);
+            background: radial-gradient(circle at 50% 50%, rgba(245, 130, 32, 0.1) 0%, #0d0d12 70%);
         }
 
         .download-box {
-            background: rgba(255, 255, 255, 0.95);
-            padding: 50px 30px;
-            border-radius: 30px;
-            max-width: 600px;
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            padding: 60px 40px;
+            border-radius: 24px;
+            max-width: 650px;
             margin: 0 auto;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .download-box::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: conic-gradient(transparent, rgba(245, 130, 32, 0.3), transparent 30%);
+            animation: rotate 4s linear infinite;
+            z-index: 0;
+        }
+
+        @keyframes rotate {
+            100% { transform: rotate(360deg); }
+        }
+
+        .download-content {
+            position: relative;
+            z-index: 1;
         }
 
         .download-box h2 {
-            font-size: 2rem;
-            color: #333;
-            margin-bottom: 10px;
+            font-family: 'Russo One', sans-serif;
+            font-size: 2.2rem;
+            color: #fff;
+            margin-bottom: 15px;
         }
 
         .download-box p {
-            color: #555;
-            margin-bottom: 30px;
+            color: #aaa;
+            margin-bottom: 35px;
         }
 
         .btn-download {
             display: inline-flex;
             align-items: center;
-            gap: 10px;
-            padding: 18px 40px;
-            background-color: #28a745; /* Green download button */
+            gap: 12px;
+            padding: 18px 45px;
+            background: #28a745;
             color: #fff;
             text-decoration: none;
             border-radius: 50px;
             font-size: 1.2rem;
-            font-weight: 700;
-            box-shadow: 0 5px 20px rgba(40, 167, 69, 0.4);
-            transition: 0.3s;
+            font-weight: 800;
+            letter-spacing: 1px;
+            box-shadow: 0 10px 25px rgba(40, 167, 69, 0.3);
+            transition: all 0.3s ease;
+            text-transform: uppercase;
         }
 
         .btn-download:hover {
-            background-color: #218838;
-            transform: scale(1.05);
+            background: #218838;
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 15px 35px rgba(40, 167, 69, 0.5);
         }
 
         .note {
-            font-size: 0.8rem;
-            color: #888;
-            margin-top: 15px;
+            font-size: 0.85rem;
+            color: #666;
+            margin-top: 20px;
         }
 
         /* ================= FOOTER ================= */
         footer {
-            background-color: #222;
-            color: #fff;
+            background-color: #08080a;
+            color: #666;
             text-align: center;
-            padding: 30px;
+            padding: 40px 20px;
+            border-top: 1px solid rgba(255,255,255,0.05);
         }
 
         .socials {
-            margin-top: 15px;
+            margin-top: 20px;
         }
 
         .socials a {
-            color: #FFD700;
-            font-size: 24px;
-            margin: 0 10px;
+            color: #fff;
+            font-size: 22px;
+            margin: 0 15px;
             transition: 0.3s;
+            display: inline-block;
         }
 
         .socials a:hover {
             color: #F58220;
+            transform: scale(1.2);
         }
 
         /* ================= MOBILE RESPONSIVE ================= */
-        @media (max-width: 768px) {
+        @media (max-width: 900px) {
             .hero {
-                flex-direction: column;
+                flex-direction: column-reverse;
                 text-align: center;
-                padding: 40px 5%;
+                padding: 50px 5%;
             }
             .hero-content {
                 max-width: 100%;
-                margin-bottom: 30px;
+                margin-top: 30px;
             }
             .hero-content h1 {
-                font-size: 2.2rem;
+                font-size: 2.8rem;
             }
-            .hero-image img {
-                width: 250px;
+            .hero-image {
+                width: 80%;
             }
             .nav-links {
-                display: none; /* Mobile pe menu hide */
+                display: none;
+            }
+            .game-banner {
+                max-width: 100%;
             }
             .download-box {
-                padding: 30px 20px;
-            }
-            .upcoming-games h2 {
-                font-size: 2rem;
+                padding: 40px 20px;
             }
         }
     </style>
@@ -310,12 +405,13 @@
     <!-- ================= NAVBAR ================= -->
     <nav class="navbar">
         <div class="logo">
-            <img src="logo.png" alt="Our Play Logo">
-            <span>Our Play</span>
+            <!-- Yahan Game_Logo.png use kiya hai -->
+            <img src="Game_Logo.png" alt="Our Play Logo">
+            <span>OUR PLAY</span>
         </div>
         <ul class="nav-links">
             <li><a href="#home">Home</a></li>
-            <li><a href="#upcoming">Upcoming Games</a></li>
+            <li><a href="#upcoming">Upcoming</a></li>
             <li><a href="#download">Download</a></li>
         </ul>
     </nav>
@@ -323,41 +419,32 @@
     <!-- ================= HERO SECTION ================= -->
     <header id="home" class="hero">
         <div class="hero-content">
-            <h1>Welcome to <span>Our Play</span></h1>
-            <p>Play the best games, win rewards, and have unlimited fun! Khelo aur jeeto humare saath.</p>
+            <h1>NEXT LEVEL<br>GAMING EXPERIENCE</h1>
+            <p>Join the ultimate gaming community. Play exclusive games, compete with friends, and win massive rewards.</p>
             <a href="#download" class="btn-primary">Download Now <i class="fas fa-download"></i></a>
         </div>
         <div class="hero-image">
-            <img src="logo.png" alt="Our Play Mascot">
+            <!-- Yahan bhi Game_Logo.png use kiya hai -->
+            <img src="Game_Logo.png" alt="Our Play Mascot">
         </div>
     </header>
 
     <!-- ================= UPCOMING GAMES ================= -->
     <section id="upcoming" class="upcoming-games">
-        <h2>Upcoming Games 🎮</h2>
-        <p>Humare naye games jald hi aane wale hain. Stay tuned!</p>
+        <h2>UPCOMING GAMES</h2>
+        <p>Get ready for the most thrilling multiplayer experiences!</p>
         
-        <div class="game-grid">
-            <!-- Game 1 -->
-            <div class="game-card">
-                <div class="game-icon"><i class="fas fa-puzzle-piece"></i></div>
-                <h3>Puzzle Master</h3>
-                <p>Dimag lagao aur puzzle solve karo!</p>
-                <span class="badge">Coming Soon</span>
+        <div class="game-showcase">
+            <!-- Game 1: Rust and Trap -->
+            <div class="game-banner">
+                <img src="rust_trap.png" alt="Rust and Trap">
+                <div class="banner-overlay"></div>
             </div>
-            <!-- Game 2 -->
-            <div class="game-card">
-                <div class="game-icon"><i class="fas fa-car"></i></div>
-                <h3>Traffic Racer</h3>
-                <p>High speed racing ka maza lo.</p>
-                <span class="badge">Coming Soon</span>
-            </div>
-            <!-- Game 3 -->
-            <div class="game-card">
-                <div class="game-icon"><i class="fas fa-dragon"></i></div>
-                <h3>Lion's Adventure</h3>
-                <p>Humare mascot ke saath adventure karo.</p>
-                <span class="badge">Coming Soon</span>
+
+            <!-- Game 2: Shadow Jury -->
+            <div class="game-banner">
+                <img src="shadow_jury.png" alt="Shadow Jury">
+                <div class="banner-overlay"></div>
             </div>
         </div>
     </section>
@@ -365,15 +452,17 @@
     <!-- ================= DOWNLOAD SECTION ================= -->
     <section id="download" class="download-section">
         <div class="download-box">
-            <h2>Ready to Play?</h2>
-            <p>Download the Our Play APK now and start your gaming journey!</p>
-            
-            <!-- 👇 YAHAN APK LINK DALEIN 👇 -->
-            <a href="YAHAN_APK_LINK_DALEIN" class="btn-download" target="_blank">
-                <i class="fab fa-android"></i> Download APK
-            </a>
-            
-            <p class="note">* Please enable "Install from Unknown Sources" on your phone.</p>
+            <div class="download-content">
+                <h2>READY TO PLAY?</h2>
+                <p>Download the Our Play APK now and start your ultimate gaming journey!</p>
+                
+                <!-- 👇 YAHAN APK LINK DALEIN 👇 -->
+                <a href="YAHAN_APK_LINK_DALEIN" class="btn-download" target="_blank">
+                    <i class="fab fa-android"></i> DOWNLOAD APK
+                </a>
+                
+                <p class="note">* Please enable "Install from Unknown Sources" on your device.</p>
+            </div>
         </div>
     </section>
 
