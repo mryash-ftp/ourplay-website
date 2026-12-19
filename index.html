@@ -21,8 +21,12 @@
             font-family: 'Outfit', sans-serif;
         }
 
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
-            background-color: #0d0d12; /* Dark Premium Background */
+            background-color: #0d0d12;
             color: #fff;
             overflow-x: hidden;
         }
@@ -38,12 +42,13 @@
             justify-content: space-between;
             align-items: center;
             padding: 15px 5%;
-            background: rgba(13, 13, 18, 0.8);
-            backdrop-filter: blur(10px);
+            background: rgba(13, 13, 18, 0.75);
+            backdrop-filter: blur(14px);
             position: sticky;
             top: 0;
             z-index: 1000;
-            border-bottom: 1px solid rgba(255,255,255,0.05);
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+            transition: background 0.3s ease;
         }
 
         .logo {
@@ -108,7 +113,7 @@
             align-items: center;
             justify-content: space-between;
             padding: 80px 10%;
-            background: radial-gradient(circle at 80% 50%, rgba(245, 130, 32, 0.15) 0%, #0d0d12 60%);
+            background: radial-gradient(circle at 80% 50%, rgba(245, 130, 32, 0.18) 0%, #0d0d12 60%);
             min-height: 85vh;
             position: relative;
         }
@@ -191,7 +196,7 @@
             100% { transform: translateY(0px); }
         }
 
-        /* ================= UPCOMING GAMES (Spotlight) ================= */
+        /* ================= UPCOMING GAMES ================= */
         .upcoming-games {
             padding: 100px 5%;
             background-color: #13131a;
@@ -221,7 +226,6 @@
             margin: 0 auto;
         }
 
-        /* The Banner Cards */
         .game-banner {
             width: 100%;
             max-width: 500px;
@@ -252,7 +256,6 @@
             transform: scale(1.05);
         }
 
-        /* Overlay gradient for better text visibility if needed */
         .banner-overlay {
             position: absolute;
             bottom: 0;
@@ -267,12 +270,12 @@
         .download-section {
             padding: 100px 5%;
             text-align: center;
-            background: radial-gradient(circle at 50% 50%, rgba(245, 130, 32, 0.1) 0%, #0d0d12 70%);
+            background: radial-gradient(circle at 50% 50%, rgba(245, 130, 32, 0.12) 0%, #0d0d12 70%);
         }
 
         .download-box {
-            background: rgba(255, 255, 255, 0.03);
-            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.035);
+            backdrop-filter: blur(14px);
             padding: 60px 40px;
             border-radius: 24px;
             max-width: 650px;
@@ -290,7 +293,7 @@
             left: -50%;
             width: 200%;
             height: 200%;
-            background: conic-gradient(transparent, rgba(245, 130, 32, 0.3), transparent 30%);
+            background: conic-gradient(transparent, rgba(245, 130, 32, 0.35), transparent 30%);
             animation: rotate 4s linear infinite;
             z-index: 0;
         }
@@ -321,7 +324,7 @@
             align-items: center;
             gap: 12px;
             padding: 18px 45px;
-            background: #28a745;
+            background: linear-gradient(45deg, #28a745, #34ce57);
             color: #fff;
             text-decoration: none;
             border-radius: 50px;
@@ -331,18 +334,133 @@
             box-shadow: 0 10px 25px rgba(40, 167, 69, 0.3);
             transition: all 0.3s ease;
             text-transform: uppercase;
+            border: none;
+            cursor: pointer;
+            font-family: 'Outfit', sans-serif;
         }
 
         .btn-download:hover {
-            background: #218838;
             transform: translateY(-3px) scale(1.05);
             box-shadow: 0 15px 35px rgba(40, 167, 69, 0.5);
+            filter: brightness(1.1);
+        }
+
+        .btn-download:active {
+            transform: translateY(-1px) scale(1.02);
         }
 
         .note {
             font-size: 0.85rem;
             color: #666;
             margin-top: 20px;
+        }
+
+        /* ================= POPUP ================= */
+        .popup-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.75);
+            backdrop-filter: blur(6px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            padding: 20px;
+        }
+
+        .popup-overlay.active {
+            display: flex;
+        }
+
+        .popup-box {
+            background: linear-gradient(160deg, #1a1a24 0%, #121218 100%);
+            border: 1px solid rgba(245, 130, 32, 0.45);
+            border-radius: 22px;
+            padding: 45px 35px 35px;
+            max-width: 430px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 25px 70px rgba(0, 0, 0, 0.8), 0 0 40px rgba(245, 130, 32, 0.1);
+            animation: popupIn 0.3s ease;
+            position: relative;
+        }
+
+        @keyframes popupIn {
+            from { transform: scale(0.85); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .popup-icon {
+            font-size: 52px;
+            color: #F58220;
+            margin-bottom: 18px;
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .popup-box h3 {
+            font-family: 'Russo One', sans-serif;
+            font-size: 1.5rem;
+            color: #fff;
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+        }
+
+        .popup-box p {
+            color: #ccc;
+            font-size: 1.05rem;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        .popup-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .popup-btn-cancel,
+        .popup-btn-ok {
+            padding: 13px 32px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            border: none;
+            transition: 0.3s;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        .popup-btn-cancel {
+            background: transparent;
+            color: #aaa;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .popup-btn-cancel:hover {
+            background: rgba(255,255,255,0.08);
+            color: #fff;
+            border-color: rgba(255,255,255,0.4);
+        }
+
+        .popup-btn-ok {
+            background: linear-gradient(45deg, #F58220, #FFB347);
+            color: #fff;
+            box-shadow: 0 5px 15px rgba(245, 130, 32, 0.4);
+        }
+
+        .popup-btn-ok:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(245, 130, 32, 0.6);
+            filter: brightness(1.1);
         }
 
         /* ================= FOOTER ================= */
@@ -397,6 +515,9 @@
             .download-box {
                 padding: 40px 20px;
             }
+            .popup-box {
+                padding: 35px 25px 28px;
+            }
         }
     </style>
 </head>
@@ -405,7 +526,6 @@
     <!-- ================= NAVBAR ================= -->
     <nav class="navbar">
         <div class="logo">
-            <!-- Yahan Game_Logo.png use kiya hai -->
             <img src="Game_Logo.png" alt="Our Play Logo">
             <span>OUR PLAY</span>
         </div>
@@ -424,7 +544,6 @@
             <a href="#download" class="btn-primary">Download Now <i class="fas fa-download"></i></a>
         </div>
         <div class="hero-image">
-            <!-- Yahan bhi Game_Logo.png use kiya hai -->
             <img src="Game_Logo.png" alt="Our Play Mascot">
         </div>
     </header>
@@ -435,13 +554,10 @@
         <p>Get ready for the most thrilling multiplayer experiences!</p>
         
         <div class="game-showcase">
-            <!-- Game 1: Rust and Trap -->
             <div class="game-banner">
                 <img src="rust_trap.png" alt="Rust and Trap">
                 <div class="banner-overlay"></div>
             </div>
-
-            <!-- Game 2: Shadow Jury -->
             <div class="game-banner">
                 <img src="shadow_jury.png" alt="Shadow Jury">
                 <div class="banner-overlay"></div>
@@ -455,16 +571,30 @@
             <div class="download-content">
                 <h2>READY TO PLAY?</h2>
                 <p>Download the Our Play APK now and start your ultimate gaming journey!</p>
-   <a href="https://www.mediafire.com/file/a4aalvcujx0yv62/app-release+(1).apk/file" 
-   class="btn-download"
-   target="_blank"
-   rel="noopener">
-   <i class="fas fa-download"></i> DOWNLOAD APK
-</a>
+                
+                <button class="btn-download" onclick="showInstallPopup(event)">
+                    <i class="fas fa-download"></i> DOWNLOAD APK
+                </button>
+                
                 <p class="note">* Please enable "Install from Unknown Sources" on your device.</p>
             </div>
         </div>
     </section>
+
+    <!-- ================= POPUP ================= -->
+    <div id="installPopup" class="popup-overlay">
+        <div class="popup-box">
+            <div class="popup-icon">
+                <i class="fas fa-exclamation-triangle"></i>
+            </div>
+            <h3>IMPORTANT</h3>
+            <p>Please delete old APK and then install this APK.</p>
+            <div class="popup-buttons">
+                <button class="popup-btn-cancel" onclick="closePopup()">Cancel</button>
+                <button class="popup-btn-ok" onclick="goToDownload()">OK, Continue</button>
+            </div>
+        </div>
+    </div>
 
     <!-- ================= FOOTER ================= -->
     <footer>
@@ -475,6 +605,41 @@
             <a href="#"><i class="fab fa-telegram"></i></a>
         </div>
     </footer>
+
+    <!-- ================= JAVASCRIPT ================= -->
+    <script>
+        const MEDIAFIRE_LINK = "https://www.mediafire.com/file/a4aalvcujx0yv62/OurPLay.apk/file";
+
+        function showInstallPopup(event) {
+            event.preventDefault();
+            document.getElementById('installPopup').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closePopup() {
+            document.getElementById('installPopup').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        function goToDownload() {
+            closePopup();
+            window.open(MEDIAFIRE_LINK, '_blank', 'noopener');
+        }
+
+        // Popup ke bahar click karne par band ho jaye
+        document.getElementById('installPopup').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closePopup();
+            }
+        });
+
+        // ESC key se bhi band ho jaye
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closePopup();
+            }
+        });
+    </script>
 
 </body>
 </html>
