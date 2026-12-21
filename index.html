@@ -349,6 +349,22 @@
             transform: translateY(-1px) scale(1.02);
         }
 
+        .btn-download-alt {
+            background: linear-gradient(45deg, #F58220, #FFB347);
+            box-shadow: 0 10px 25px rgba(245, 130, 32, 0.3);
+        }
+
+        .btn-download-alt:hover {
+            box-shadow: 0 15px 35px rgba(245, 130, 32, 0.5);
+        }
+
+        .btn-row {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
         .note {
             font-size: 0.85rem;
             color: #666;
@@ -518,6 +534,14 @@
             .popup-box {
                 padding: 35px 25px 28px;
             }
+            .btn-row {
+                flex-direction: column;
+                align-items: center;
+            }
+            .btn-download {
+                padding: 16px 32px;
+                font-size: 1.05rem;
+            }
         }
     </style>
 </head>
@@ -572,9 +596,15 @@
                 <h2>READY TO PLAY?</h2>
                 <p>Download the Our Play APK now and start your ultimate gaming journey!</p>
                 
-                <button class="btn-download" onclick="showInstallPopup(event)">
-                    <i class="fas fa-download"></i> DOWNLOAD APK
-                </button>
+                <div class="btn-row">
+                    <button class="btn-download" onclick="showInstallPopup('mediafire', event)">
+                        <i class="fas fa-download"></i> DOWNLOAD APK
+                    </button>
+                    
+                    <button class="btn-download btn-download-alt" onclick="showInstallPopup('drive', event)">
+                        <i class="fas fa-download"></i> DOWNLOAD APK (2nd Link)
+                    </button>
+                </div>
                 
                 <p class="note">* Please enable "Install from Unknown Sources" on your device.</p>
             </div>
@@ -609,9 +639,13 @@
     <!-- ================= JAVASCRIPT ================= -->
     <script>
         const MEDIAFIRE_LINK = "https://www.mediafire.com/file/9b22d1fphzc521j/OurPlayV1.apk/file";
+        const DRIVE_DIRECT_LINK = "https://drive.google.com/uc?export=download&confirm=t&id=15HDrkd4cJrrO-6_ybe-EXRXX_JEdZe3B";
 
-        function showInstallPopup(event) {
+        let currentDownloadLink = MEDIAFIRE_LINK;
+
+        function showInstallPopup(source, event) {
             event.preventDefault();
+            currentDownloadLink = (source === 'drive') ? DRIVE_DIRECT_LINK : MEDIAFIRE_LINK;
             document.getElementById('installPopup').classList.add('active');
             document.body.style.overflow = 'hidden';
         }
@@ -623,7 +657,7 @@
 
         function goToDownload() {
             closePopup();
-            window.open(MEDIAFIRE_LINK, '_blank', 'noopener');
+            window.open(currentDownloadLink, '_blank', 'noopener');
         }
 
         // Popup ke bahar click karne par band ho jaye
